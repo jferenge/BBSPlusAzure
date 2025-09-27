@@ -1,7 +1,7 @@
 import { app, HttpRequest, HttpResponseInit, InvocationContext } from "@azure/functions";
 import { BBS } from './bbs';
 import * as utils from './utils';
-import { count } from "console";
+//import { count } from "console";
 
 let signature: Uint8Array;
 let messages: string | null;
@@ -19,7 +19,7 @@ interface theMessages   {
     messages: theMessage[];
 }   
 
-export async function httpTrigger1(request: HttpRequest, context: InvocationContext): Promise<HttpResponseInit> {
+export async function BBSsignMessage(request: HttpRequest, context: InvocationContext): Promise<HttpResponseInit> {
     context.log(`Http function processed request for url "${request.url}"`);
 
     messages = request.query.get('messages') || await request.text() || 'world';
@@ -50,7 +50,6 @@ export async function httpTrigger1(request: HttpRequest, context: InvocationCont
             for (let i = 0; i < length; i++) {
                 msg[i]=bbs.MapMessageToScalarAsHash(Buffer.from(rawMsg[i], "utf-8")); // set message to a known value for testing
             }   
-
                        
             // create the signature
             const header = Buffer.from("HEADER", "utf-8");
@@ -84,29 +83,8 @@ export async function httpTrigger1(request: HttpRequest, context: InvocationCont
 
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-app.http('httpTrigger1', {
+app.http('BBSsignMessage', {
     methods: ['GET', 'POST'],
     authLevel: 'anonymous',
-    handler: httpTrigger1
+    handler: BBSsignMessage
 });

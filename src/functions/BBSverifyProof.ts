@@ -5,7 +5,10 @@ export async function BBSverifyProof(request: HttpRequest, context: InvocationCo
 
     const name = request.query.get('name') || await request.text() || 'world';
 
-    // return Signature and disclosed indexes and messages and the public key and the generators and the header and the proof
+    // request Signature and disclosed indexes and messages and the public key and the generators and the header and the proof
+    
+
+    // response Signature and disclosed indexes and messages and the public key and the generators and the header and the proof
 
     return { body: `Hello, ${name}!` };
 };
